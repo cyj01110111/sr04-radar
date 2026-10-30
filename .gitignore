@@ -1,0 +1,37 @@
+# ===== 编译/构建产物 =====
+*.o
+*.d
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.crf
+*.dep
+*.iex
+*.htm
+*.lnp
+*.sct
+*.build_log.htm
+Objects/
+Listings/
+DebugConfig/
+RTE/_*/
+Debug/
+Release/
+
+# ===== Keil 选项/GUI 状态（工程文件 .uvprojx 需保留，GUI 状态不需要） =====
+*.uvguix.*
+*.uvoptx
+
+# ===== 编辑器/系统文件 =====
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ===== 其他 =====
+*.log
