@@ -51,22 +51,34 @@
 
 ## 开发环境
 
-- Keil MDK5 + STM32F1xx 器件包 + ST-Link，或 VS Code + STM32CubeCLT / PlatformIO
-- STM32CubeMX 生成工程（工程创建后提交 `.ioc` 与 `Core/`、`Drivers/`）
+- Keil MDK 5.43a + STM32F1xx 器件包 2.4.1 + ST-Link
+- 采用江协科技课程路线：**Arm Compiler 5（V5.06 update 7）+ STM32F10x 标准外设库 V3.5.0**
+- 不使用 CubeMX/HAL；工程文件：`redar1.uvprojx`
+- 注：本机 ST-Link 驱动之前因 Win11 签名策略未预安装成功（编译不受影响）；烧录前请先按 Keil 环境说明处理，或让 Windows 更新自动匹配设备驱动。
 
-## 目录（规划）
+## 目录
 
 ```
 stm32-radar/
-├── Core/ Drivers/     # CubeMX 生成（待创建）
-├── User/              # 自写驱动：ultrasonic.c/h、oled.c/h、alert.c/h
-├── docs/              # 接线图、原理图、测试记录
+├── start/             # core_cm3、启动文件、stm32f10x.h、system_stm32f10x
+├── Library/           # STM32F10x 标准外设库 V3.5.0（inc/src 中的源文件与头文件）
+├── system/            # Delay.c / Delay.h
+├── User/              # main.c、stm32f10x_conf.h、stm32f10x_it.c/h
+├── Objects/           # 编译输出（已忽略）
+├── redar1.uvprojx     # Keil 工程（AC5，已配置包含路径与 HEX 输出）
+├── keilkill.bat       # 清理编译中间文件
+├── docs/              # 接线图、原理图、测试记录（待补）
 └── README.md
 ```
+
+当前 `User/main.c` 是江协第 3 课的 **LED 闪烁**示例，用来验证工程和烧录链路；倒车雷达的驱动后续放到 `User/` 并替换 `main.c`。
+
+> 注意：江协 3-1 示例点的是 **PA0**。如果最小系统板上的 LED 接的是 **PC13**（常见蓝板），需要把 `main.c` 里的 `GPIOA`/`GPIO_Pin_0` 改成 `GPIOC`/`GPIO_Pin_13`，或按自己板子的原理图改。
 
 ## 进度
 
 - [x] 仓库初始化
+- [x] Keil 标准库工程模板（start/Library/system/User、AC5、HEX，编译 0 Error）
 - [ ] 最小系统板点灯 + 串口打印
 - [ ] HC-SR04 测距
 - [ ] OLED 显示距离
