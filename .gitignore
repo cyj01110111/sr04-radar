@@ -1,4 +1,4 @@
-# ===== 编译/构建产物 =====
+﻿# ===== 编译/构建产物 =====
 *.o
 *.d
 *.axf
@@ -17,7 +17,7 @@
 Objects/
 Listings/
 DebugConfig/
-RTE/_*/
+RTE/
 Debug/
 Release/
 
