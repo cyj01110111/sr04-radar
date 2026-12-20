@@ -54,7 +54,7 @@
 - Keil MDK 5.43a + STM32F1xx 器件包 2.4.1 + ST-Link
 - 采用江协科技课程路线：**Arm Compiler 5（V5.06 update 7）+ STM32F10x 标准外设库 V3.5.0**
 - 不使用 CubeMX/HAL；工程文件：`redar1.uvprojx`
-- 注：ST-Link 驱动和 STM32 ST-LINK Utility v4.6.0 已安装；当前尚未插 ST-Link 实测，插上后按 Keil 环境说明检查设备与固件。
+- 注：ST-Link 驱动和 STM32 ST-LINK Utility v4.6.0 已安装；已插上 ST-Link，系统识别正常（固件 `V2J37S7`），尚未连接目标板做下载测试。
 
 ## 目录
 
